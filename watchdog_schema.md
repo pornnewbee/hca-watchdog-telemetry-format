@@ -4,6 +4,8 @@
 > **Revision 2026-11-30 (2nd pass):** added the `dns` category; corrected several first-pass claims — see **Corrections & verification** at the bottom.
 >
 > Legend: ✅ confirmed from memory **and** binary/config · ⚠️ claimed but unconfirmed · ❌ retracted.
+>
+> Related stream: the agent's own operational trace/metric stream (HCA → `traceApiUrl`) is documented in [`hca_trace_schema.md`](hca_trace_schema.md).
 
 ## Endpoint / auth / body
 - **Endpoint** ✅ — `POST https://hosted-compute-watchdog-gccus02-02.githubapp.com/v1/trace` (matches `watchdogTraceApiUrl` in `/opt/hca/.settings`; it is also the only `githubapp.com` URL present in provjobd's heap).
