@@ -107,6 +107,11 @@ The stream is essentially the agent's structured lifecycle log + phase-duration 
 > Note: this trace stream carries **no** `authToken`/JWT (the `HCA config loaded` payload only lists Mode/Properties/SchedulerApiUrl/TraceApiUrl).
 > Job/user stdout is uploaded separately (diagnostics SAS) and is not part of this trace stream.
 
+## This file vs. the analysis dump
+- What's POSTed to `traceApiUrl` is **only** the array of `tracepoint` records described above (the `client metric` entries and lifecycle `message`s are exactly these records, with per-event detail in `additionalData`).
+- It is **not** the `hca_telemetry_analysis.json` research summary — that file is a system-wide overview (endpoint tables, scheduler protobuf methods, diagnostic-upload path, Go deps, ...). Only its `trace_payload_format` block corresponds to the actual payload. (Caveat: its `http_headers` block names `x-github-request-id` / `x-github-edge-region` / `x-github-backend`, which are **not** present in the HCA binary; only `X-HC-Traceparent` and `X-VSS-OrchestrationId` are real.)
+- Concrete raw sample: [`hca_trace_batch_sample.json`](hca_trace_batch_sample.json) — 37 real `tracepoint` records recovered from `/proc/<pid>/mem` (the heap holds them individually; the 5 s uploader batches them into the POST body).
+
 ## Contrast with the watchdog stream
 | | **HCA → traceApiUrl** (this doc) | provjobd → watchdogTraceApiUrl (`watchdog_schema.md`) |
 |---|---|---|
