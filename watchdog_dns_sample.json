@@ -1,0 +1,102 @@
+[
+  {
+    "dns": {
+      "timestamp": "2026-11-30T09:40:51Z",
+      "process": "cloudflared",
+      "filename": "/usr/local/bin/cloudflared",
+      "dnsName": "api.cloudflare.com.",
+      "dnsType": "A",
+      "dnsResponse": "104.19.192.174"
+    }
+  },
+  {
+    "dns": {
+      "timestamp": "2026-11-30T09:40:51Z",
+      "process": "cloudflared",
+      "filename": "/usr/local/bin/cloudflared",
+      "dnsName": "api.cloudflare.com.",
+      "dnsType": "A",
+      "dnsResponse": "104.19.192.175"
+    }
+  },
+  {
+    "dns": {
+      "timestamp": "2026-11-30T09:40:51Z",
+      "process": "cloudflared",
+      "filename": "/usr/local/bin/cloudflared",
+      "dnsName": "api.cloudflare.com.",
+      "dnsType": "A",
+      "dnsResponse": "104.19.192.176"
+    }
+  },
+  {
+    "dns": {
+      "timestamp": "2026-11-30T09:40:51Z",
+      "process": "cloudflared",
+      "filename": "/usr/local/bin/cloudflared",
+      "dnsName": "api.cloudflare.com.",
+      "dnsType": "A",
+      "dnsResponse": "104.19.192.177"
+    }
+  },
+  {
+    "dns": {
+      "timestamp": "2026-11-30T09:40:51Z",
+      "process": "cloudflared",
+      "filename": "/usr/local/bin/cloudflared",
+      "dnsName": "api.cloudflare.com.",
+      "dnsType": "A",
+      "dnsResponse": "104.19.192.29"
+    }
+  },
+  {
+    "dns": {
+      "timestamp": "2026-11-30T09:40:51Z",
+      "process": "cloudflared",
+      "filename": "/usr/local/bin/cloudflared",
+      "dnsName": "api.cloudflare.com.",
+      "dnsType": "A",
+      "dnsResponse": "104.19.193.29"
+    }
+  },
+  {
+    "dns": {
+      "timestamp": "2026-11-30T09:40:51Z",
+      "process": "cloudflared",
+      "filename": "/usr/local/bin/cloudflared",
+      "dnsName": "region2.v2.argotunnel.com.",
+      "dnsType": "A",
+      "dnsResponse": "198.41.200.113"
+    }
+  },
+  {
+    "dns": {
+      "timestamp": "2026-11-30T09:40:51Z",
+      "process": "cloudflared",
+      "filename": "/usr/local/bin/cloudflared",
+      "dnsName": "region2.v2.argotunnel.com.",
+      "dnsType": "A",
+      "dnsResponse": "198.41.200.13"
+    }
+  },
+  {
+    "dns": {
+      "timestamp": "2026-11-30T09:40:51Z",
+      "process": "cloudflared",
+      "filename": "/usr/local/bin/cloudflared",
+      "dnsName": "region2.v2.argotunnel.com.",
+      "dnsType": "A",
+      "dnsResponse": "198.41.200.23"
+    }
+  },
+  {
+    "dns": {
+      "timestamp": "2026-11-30T09:40:51Z",
+      "process": "cloudflared",
+      "filename": "/usr/local/bin/cloudflared",
+      "dnsName": "region2.v2.argotunnel.com.",
+      "dnsType": "A",
+      "dnsResponse": "198.41.200.73"
+    }
+  }
+]
