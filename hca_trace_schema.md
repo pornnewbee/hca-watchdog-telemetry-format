@@ -34,6 +34,18 @@ Legend: ✅ confirmed from memory/binary/disassembly · ⚠️ unconfirmed.
 > Summary: periodic — approx. every **5 s** the agent flushes buffered tracepoints; it also flushes
 > early at ~**1000 records / 4 MiB**; and it sends a separate **90 s** heartbeat to the orchestrator.
 
+## Which endpoint the tracer actually posts to ✅
+- The single `TracerCore` uploader targets **`traceApiUrl`**, **not** `watchdogTraceApiUrl`.
+  Confirmed by locating the live `TracerCore` in `/proc/<pid>/mem` via its hard-coded 5 s field
+  (`time.NewTimer(0x12a05f200)`, stored at struct offset +0x28) and reading the host it binds:
+  `hosted-compute-request-orchestrator-gccus02-02.githubapp.com` (HTTP/2 `:authority`).
+  Heap reference counts: `https://hosted-compute-request-orchestrator...` ×12, `https://hosted-compute-watchdog...` ×1
+  (the single watchdog hit is just the `.settings` field HCA hands to provjobd; HCA's own uploader does not use it).
+- ⚠️ **Do not try to tell `traceApiUrl` vs `watchdogTraceApiUrl` apart via TCP peer-IP <-> DNS**: both hostnames resolve
+  to the **same GitHub IP** (observed `140.82.113.23` / `.24`), and `traceApiUrl` shares its host with `schedulerApiUrl`
+  anyway. The only hostname-level discriminator over the wire is **TLS SNI (ClientHello server_name)** or the HTTP/2
+  `:authority` / `Host` header.
+
 ## Record schema (one record per tracepoint) ✅
 ```json
 {
